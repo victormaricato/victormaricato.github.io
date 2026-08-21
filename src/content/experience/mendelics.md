@@ -4,7 +4,7 @@ company: "Mendelics"
 url: "https://www.mendelics.com/"
 start: "Sep 2020"
 end: "Sep 2022"
-order: 5
+order: 6
 ---
 
 Built a state-of-the-art variant prediction model now used by Brazil's national newborn

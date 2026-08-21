@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const exp = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title="CV — Victor Maricato">
+<Base title="CV | Victor Maricato">
   <h1>CV</h1>
   <p class="text-sm text-muted">
     Also as <a href="https://github.com/victormaricato/resume/blob/main/outputs/resume.pdf">PDF (LaTeX)</a>
@@ -44,7 +44,7 @@ const exp = (await getCollection('experience')).sort((a, b) => a.data.order - b.
       <span class="block text-sm text-muted">2019 – 2024</span>
     </li>
     <li>
-      <strong>Medicine</strong> — formally studied before moving fully into machine learning; kept as a serious intellectual interest in biomedical AI and diagnostics.
+      <strong>Medicine</strong>, formally studied before moving fully into machine learning and kept as a serious intellectual interest in biomedical AI and diagnostics.
     </li>
   </ul>
 

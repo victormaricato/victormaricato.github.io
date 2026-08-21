@@ -3,8 +3,8 @@ role: "Staff Machine Learning Engineer"
 company: "Upwork"
 url: "https://www.upwork.com/uma"
 start: "Apr 2025"
-location: "Remote"
-order: 1
+end: "Jan 2026"
+order: 2
 ---
 
 Fine-tuning small language models for marketplace search-query understanding under

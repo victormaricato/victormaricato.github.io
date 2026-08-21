@@ -1,7 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
-  darkMode: 'media',
   theme: {
     extend: {
       fontFamily: {
@@ -10,9 +9,9 @@ export default {
       },
       colors: {
         ink: '#1a1a1a',
-        paper: '#fafaf7',
+        paper: '#ffffff',
         muted: '#6b6b6b',
-        accent: '#8b3a2f',
+        accent: '#0645ad',
       },
       maxWidth: {
         prose: '46rem',

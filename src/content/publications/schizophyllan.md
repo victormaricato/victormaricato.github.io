@@ -7,4 +7,4 @@ citations: 10
 url: "https://pubs.rsc.org/en/content/articlelanding/2020/ay/d0ay01585g/unauth"
 ---
 
-PLS-regression model on ATR-FTIR spectra to quantify schizophyllan directly in fermented broth — avoiding costly downstream isolation.
+PLS-regression model on ATR-FTIR spectra to quantify schizophyllan directly in fermented broth, avoiding costly downstream isolation.

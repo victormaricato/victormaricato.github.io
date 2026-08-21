@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const items = (await getCollection('talks')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 ---
-<Base title="Talks — Victor Maricato">
+<Base title="Talks | Victor Maricato">
   <h1>Talks &amp; media</h1>
   <ul class="list-none pl-0 space-y-4 mt-6">
     {items.map((t) => (

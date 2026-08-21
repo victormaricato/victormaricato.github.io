@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const items = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title="Projects — Victor Maricato">
+<Base title="Projects | Victor Maricato">
   <h1>Projects</h1>
   <p>Side projects I keep alive. Around 1k users in total, no ads.</p>
   <ul class="list-none pl-0 space-y-5 mt-6">

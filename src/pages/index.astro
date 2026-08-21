@@ -2,35 +2,42 @@
 import Base from '../layouts/Base.astro';
 
 const news = [
-  { date: 'Nov 2025', text: 'Paper accepted at EMNLP 2025 (Industry Track): DispatchQA — a benchmark for small function-calling LMs in e-commerce.', url: 'https://aclanthology.org/2025.emnlp-industry.154/' },
-  { date: 'Sep 2025', text: 'Started MSc in Health Informatics at Karolinska Institutet.' },
-  { date: 'Apr 2025', text: 'Promoted to Staff Machine Learning Engineer at Upwork.' },
+  { date: 'Oct 2026', text: 'Poster on Indigenous suicide mortality in Brazil accepted to the Congresso Brasileiro de Psiquiatria (CBP) 2026, São Paulo.', url: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6877485' },
+  { date: 'Aug 2026', text: 'Posted "Leak It" preprint on arXiv, a probabilistic approach to training-data extraction from black-box LMs.', url: 'https://arxiv.org/abs/2608.00144' },
+  { date: 'Jun 2026', text: 'Posted "GLOF" preprint on bioRxiv, a large-scale expert-curated benchmark of gain- and loss-of-function missense variants.', url: 'https://www.biorxiv.org/content/10.64898/2026.06.05.729843v1' },
+  { date: 'Feb 2026', text: 'Joined Uber as Senior Machine Learning Engineer.' },
+  { date: 'Nov 2025', text: 'Paper accepted at EMNLP 2025 (Industry Track): DispatchQA, a benchmark for small function-calling LMs in e-commerce.', url: 'https://aclanthology.org/2025.emnlp-industry.154/' },
 ];
 ---
 <Base>
-  <header class="flex flex-col md:flex-row md:items-start gap-6 md:gap-8 mb-10">
+  <header class="flex flex-col-reverse md:flex-row md:items-start md:justify-between gap-6 md:gap-8 mb-10">
+    <div>
+      <h1 class="!mt-0">Victor Maricato</h1>
+      <p class="text-muted text-base !mt-1">Senior Machine Learning Engineer at Uber.</p>
+      <p class="text-sm mt-3 flex flex-wrap gap-x-3 gap-y-1">
+        <a href="https://github.com/victormaricato">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=WaAoUqsAAAAJ&hl=en">Scholar</a>
+        <a href="https://www.linkedin.com/in/victormaricato/">LinkedIn</a>
+        <a href="https://x.com/coffeeshopperr">X</a>
+      </p>
+    </div>
     <img
       src="/images/profile.jpg"
       alt="Victor Maricato"
       width="160"
       height="160"
-      class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover shrink-0"
+      class="w-32 h-32 md:w-40 md:h-40 rounded-lg object-cover shrink-0"
     />
-    <div>
-      <h1 class="!mt-0">Victor Maricato</h1>
-      <p class="text-muted text-base !mt-1">Senior Machine Learning Engineer.<br />Stockholm, Sweden.</p>
-    </div>
   </header>
 
   <section class="space-y-4 text-[1.05rem]">
     <p>
-      I'm a Staff Machine Learning Engineer at <a href="https://www.upwork.com/uma">Upwork</a>,
-      working on Uma — Upwork's mindful AI — under the Algorithms & Research team. My focus is
+      I'm a Senior Machine Learning Engineer at Uber. Previously I was a Staff Machine Learning Engineer at <a href="https://www.upwork.com/uma">Upwork</a>, working on Uma, Upwork's mindful AI, under the Algorithms & Research team. My focus is
       fine-tuning small language models for function calling and search-query understanding under tight
       latency budgets.
     </p>
     <p>
-      Before Upwork I was a research assistant at <a href="https://www.csail.mit.edu/">MIT CSAIL</a>
+      Before that I was a research assistant at <a href="https://www.csail.mit.edu/">MIT CSAIL</a>
       working on protein language models, a genomics data scientist at
       <a href="https://www.mendelics.com/">Mendelics</a> (where a variant prediction model I built ended up
       in Brazil's national newborn screening program), and a data scientist at OLX and Shell.
@@ -44,19 +51,20 @@ const news = [
     </p>
     <p>
       I build side projects: <a href="https://focusy.co">focusy.co</a>,
-      <a href="https://enhancv.me"> enhancv.me</a>, <a href="https://kannel.ai">kannel.ai</a>, and
+      <a href="https://enhancv.me"> enhancv.me</a>, <a href="https://kannel.ai">kannel.ai</a>,
+      <a href="https://peakframe.ai">peakframe.ai</a>, and
       <a href="https://adhd-screening.org">adhd-screening.org</a>. Around 1k users, no ads.
     </p>
     <p>
-      For the medical thread of all this — the questions I keep coming back to in biomedical AI,
-      diagnostics, and how health systems actually work — there's a separate <a href="/med">/med</a> page.
+      For the medical thread of all this, the questions I keep coming back to in biomedical AI,
+      diagnostics, and how health systems actually work, there is a separate <a href="/med">/med</a> page.
     </p>
     <p class="flex items-center gap-4 !mt-6">
       <img src="/images/toia/portrait.jpg" alt="Toia, my dog"
            width="72" height="72"
            class="w-16 h-16 rounded-full object-cover shrink-0" />
       <span class="text-[0.97rem]">
-        Tax for reading this far: meet <strong>Maria "Toia" Aleatória</strong> (Random Mary) — my dog,
+        Tax for reading this far: meet <strong>Maria "Toia" Aleatória</strong> (Random Mary), my dog,
         chief debugging companion, and head of morale.
       </span>
     </p>
@@ -66,6 +74,8 @@ const news = [
       (LaTeX source <a href="https://github.com/victormaricato/resume">here</a>).
     </p>
   </section>
+
+  <hr />
 
   <section>
     <h2>News</h2>

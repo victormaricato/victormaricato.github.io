@@ -3,7 +3,7 @@ role: "Biotechnology Data Scientist"
 company: "Shell"
 start: "Jul 2018"
 end: "Mar 2019"
-order: 7
+order: 8
 ---
 
 Bioproducts yield and morphology prediction and optimization. Increased bioproduct yield
