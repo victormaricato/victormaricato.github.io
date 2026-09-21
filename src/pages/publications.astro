@@ -1,28 +1,45 @@
 ---
-import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
+import Base from '../layouts/Base.astro';
+import PublicationList from '../components/PublicationList.astro';
+
+const publications = await getCollection('publications');
+const selected = publications
+  .filter((publication) => publication.data.selected)
+  .sort((a, b) => (a.data.featuredOrder ?? 100) - (b.data.featuredOrder ?? 100));
+const other = publications
+  .filter((publication) => !publication.data.selected)
+  .sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title));
 ---
+
 <Base title="Publications | Victor Maricato">
-  <h1>Publications</h1>
-  <p class="text-muted text-sm">
-    Up-to-date list on <a href="https://scholar.google.com/citations?user=WaAoUqsAAAAJ&hl=en">Google Scholar</a>.
-  </p>
-  <ul class="list-none pl-0 space-y-5 mt-6">
-    {pubs.map(async (p) => {
-      const { Content } = await p.render();
-      return (
-        <li>
-          <div class="font-medium">{p.data.title}</div>
-          <div class="text-sm">{p.data.authors}</div>
-          <div class="text-sm text-muted">{p.data.venue}, {p.data.year}</div>
-          <div class="text-sm mt-0.5 space-x-2">
-            {p.data.url && <a href={p.data.url}>[paper]</a>}
-            {p.data.pdf && <a href={p.data.pdf}>[pdf]</a>}
-          </div>
-          <div class="text-[0.97rem] mt-1"><Content /></div>
-        </li>
-      );
-    })}
-  </ul>
+  <header class="page-intro">
+    <p class="eyebrow">research</p>
+    <h1>publications</h1>
+    <p>
+      Research across language models, computational biology, and health. The latest citation record is on
+      <a href="https://scholar.google.com/citations?user=WaAoUqsAAAAJ&hl=en">Google Scholar</a>.
+    </p>
+  </header>
+
+  <section aria-labelledby="selected-heading">
+    <h2 id="selected-heading">selected publications</h2>
+    <PublicationList publications={selected} showAbstract />
+  </section>
+
+  <section aria-labelledby="other-heading">
+    <h2 id="other-heading">other publications</h2>
+    <PublicationList publications={other} showAbstract />
+  </section>
 </Base>
+
+<style>
+  .page-intro { max-width: 44rem; }
+
+  .page-intro .eyebrow { margin: 0 0 0.45rem; }
+
+  .page-intro > p:last-child {
+    margin: 1rem 0 0;
+    color: var(--muted);
+  }
+</style>

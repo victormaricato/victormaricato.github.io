@@ -1,0 +1,182 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  publication: CollectionEntry<'publications'>;
+  showAbstract?: boolean;
+}
+
+const { publication, showAbstract = false } = Astro.props;
+const { Content } = await publication.render();
+
+const paperLabel = publication.data.url?.includes('arxiv.org')
+  ? 'arXiv'
+  : publication.data.url?.includes('biorxiv.org')
+    ? 'bioRxiv'
+    : publication.data.url?.includes('ssrn.com')
+      ? 'SSRN'
+      : 'paper';
+
+const actions = [
+  ...(publication.data.url ? [{ label: paperLabel, url: publication.data.url }] : []),
+  ...(publication.data.pdf ? [{ label: 'PDF', url: publication.data.pdf }] : []),
+  ...publication.data.links,
+];
+---
+
+<article class:list={['publication-preview', { 'without-image': !publication.data.image }]}>
+  {publication.data.image && (
+    <a
+      class="preview-link"
+      href={publication.data.url ?? publication.data.pdf}
+      aria-label={`Open ${publication.data.title}`}
+    >
+      <img
+        src={publication.data.image}
+        alt={publication.data.imageAlt ?? ''}
+        width="480"
+        height="320"
+        loading="lazy"
+      />
+    </a>
+  )}
+
+  <div class="publication-copy">
+    <h3>
+      {publication.data.url
+        ? <a href={publication.data.url}>{publication.data.title}</a>
+        : publication.data.title}
+    </h3>
+    <p class="authors">{publication.data.authors}</p>
+    <p class="venue"><em>{publication.data.venue}</em>, {publication.data.year}</p>
+
+    {showAbstract && (
+      <div class="abstract"><Content /></div>
+    )}
+
+    {actions.length > 0 && (
+      <div class="publication-actions" role="group" aria-label={`Links for ${publication.data.title}`}>
+        {actions.map((action) => (
+          <a href={action.url}>{action.label}</a>
+        ))}
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .publication-preview {
+    display: grid;
+    grid-template-columns: 9.25rem minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .publication-preview.without-image {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .preview-link {
+    display: block;
+    overflow: hidden;
+    border: 1px solid #e8e4df;
+    border-radius: 0.28rem;
+    color: inherit;
+    background: var(--paper);
+    box-shadow: 0 0.2rem 0.55rem rgb(24 24 24 / 12%);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .preview-link:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 0.4rem 0.85rem rgb(24 24 24 / 16%);
+  }
+
+  .preview-link img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    background: var(--paper);
+  }
+
+  .publication-copy { min-width: 0; }
+
+  h3 {
+    margin: 0;
+    font-size: 1.03rem;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+  }
+
+  h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  h3 a:hover { color: var(--accent); }
+
+  p { margin: 0; }
+
+  .authors {
+    margin-top: 0.18rem;
+    font-size: 0.96rem;
+    line-height: 1.42;
+  }
+
+  .venue {
+    margin-top: 0.12rem;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .abstract {
+    margin-top: 0.5rem;
+    color: #4d4946;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .abstract :global(p) { margin: 0; }
+
+  .publication-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.72rem;
+  }
+
+  .publication-actions a {
+    min-width: 4.6rem;
+    padding: 0.35rem 0.65rem 0.31rem;
+    border: 1px solid var(--ink);
+    border-radius: 0.12rem;
+    color: var(--ink);
+    font-size: 0.68rem;
+    font-weight: 500;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 130ms ease, background 130ms ease;
+  }
+
+  .publication-actions a:hover {
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  @media (max-width: 34rem) {
+    .publication-preview {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .preview-link {
+      width: min(100%, 18rem);
+    }
+
+    .preview-link img { aspect-ratio: 16 / 9; }
+  }
+</style>

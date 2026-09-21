@@ -11,14 +11,128 @@ const items = [
 ];
 const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.startsWith(href);
 ---
-<nav class="flex flex-wrap gap-x-5 gap-y-1 text-sm font-sans mb-10">
-  {items.map((it) => (
-    <a
-      href={it.href}
-      class:list={[
-        'no-underline hover:underline',
-        isActive(it.href) ? 'text-ink font-medium' : 'text-muted',
-      ]}
-    >{it.label}</a>
-  ))}
-</nav>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      {items.map((item) => (
+        <a
+          href={item.href}
+          class:list={{ active: isActive(item.href) }}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <details class="mobile-nav">
+      <summary>menu</summary>
+      <nav aria-label="Primary navigation">
+        {items.map((item) => (
+          <a
+            href={item.href}
+            class:list={{ active: isActive(item.href) }}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    z-index: 50;
+    top: 0;
+    border-bottom: 1px solid var(--line);
+    background: rgb(255 255 255 / 94%);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-shell {
+    display: flex;
+    width: min(100% - 2.5rem, 61rem);
+    min-height: 3.45rem;
+    margin-inline: auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.25rem;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a.active {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .mobile-nav { display: none; }
+
+  @media (max-width: 46rem) {
+    .nav-shell {
+      width: min(100% - 2rem, 61rem);
+    }
+
+    .desktop-nav { display: none; }
+    .mobile-nav { display: block; }
+
+    .mobile-nav summary {
+      color: var(--ink);
+      font-size: 0.9rem;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .mobile-nav summary::-webkit-details-marker { display: none; }
+
+    .mobile-nav summary::after {
+      display: inline-block;
+      width: 0.45rem;
+      height: 0.45rem;
+      margin-left: 0.5rem;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      content: '';
+      transform: translateY(-0.15rem) rotate(45deg);
+    }
+
+    .mobile-nav[open] summary::after {
+      transform: translateY(0.1rem) rotate(225deg);
+    }
+
+    .mobile-nav nav {
+      position: absolute;
+      top: calc(100% + 1px);
+      right: 0;
+      left: 0;
+      display: grid;
+      padding: 0.6rem 1rem 1rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: 0 0.75rem 1.75rem rgb(24 24 24 / 9%);
+    }
+
+    .mobile-nav nav a {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid #eeeae6;
+    }
+
+    .mobile-nav nav a:last-child { border-bottom: 0; }
+  }
+</style>

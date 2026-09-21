@@ -1,41 +1,39 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import PublicationList from '../components/PublicationList.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 
-const news = [
-  { date: 'Oct 2026', text: 'Poster on Indigenous suicide mortality in Brazil accepted to the Congresso Brasileiro de Psiquiatria (CBP) 2026, São Paulo.', url: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6877485' },
-  { date: 'Aug 2026', text: 'Posted "Leak It" preprint on arXiv, a probabilistic approach to training-data extraction from black-box LMs.', url: 'https://arxiv.org/abs/2608.00144' },
-  { date: 'Jun 2026', text: 'Posted "GLOF" preprint on bioRxiv, a large-scale expert-curated benchmark of gain- and loss-of-function missense variants.', url: 'https://www.biorxiv.org/content/10.64898/2026.06.05.729843v1' },
-  { date: 'Feb 2026', text: 'Joined Uber as Senior Machine Learning Engineer.' },
-  { date: 'Nov 2025', text: 'Paper accepted at EMNLP 2025 (Industry Track): DispatchQA, a benchmark for small function-calling LMs in e-commerce.', url: 'https://aclanthology.org/2025.emnlp-industry.154/' },
-];
+const selectedPublications = (await getCollection('publications'))
+  .filter((publication) => publication.data.selected)
+  .sort((a, b) => (a.data.featuredOrder ?? 100) - (b.data.featuredOrder ?? 100));
 ---
+
 <Base>
-  <header class="flex flex-col-reverse md:flex-row md:items-start md:justify-between gap-6 md:gap-8 mb-10">
-    <div>
-      <h1 class="!mt-0">Victor Maricato</h1>
-      <p class="text-muted text-base !mt-1">Senior Machine Learning Engineer at Uber.</p>
-      <p class="text-sm mt-3 flex flex-wrap gap-x-3 gap-y-1">
-        <a href="https://github.com/victormaricato">GitHub</a>
-        <a href="https://scholar.google.com/citations?user=WaAoUqsAAAAJ&hl=en">Scholar</a>
-        <a href="https://www.linkedin.com/in/victormaricato/">LinkedIn</a>
-        <a href="https://x.com/coffeeshopperr">X</a>
-      </p>
+  <header class="identity">
+    <h1><strong>Victor</strong> Maricato</h1>
+    <p>Senior Machine Learning Engineer at Uber.</p>
+    <div class="identity-socials">
+      <SocialLinks />
     </div>
-    <img
-      src="/images/profile.jpg"
-      alt="Victor Maricato"
-      width="160"
-      height="160"
-      class="w-32 h-32 md:w-40 md:h-40 rounded-lg object-cover shrink-0"
-    />
   </header>
 
-  <section class="space-y-4 text-[1.05rem]">
-    <p>
-      I'm a Senior Machine Learning Engineer at Uber. Previously I was a Staff Machine Learning Engineer at <a href="https://www.upwork.com/uma">Upwork</a>, working on Uma, Upwork's mindful AI, under the Algorithms & Research team. My focus is
-      fine-tuning small language models for function calling and search-query understanding under tight
-      latency budgets.
-    </p>
+  <section class="intro" aria-label="About Victor Maricato">
+    <div class="opening">
+      <div>
+        <p>
+          I'm a Senior Machine Learning Engineer at Uber. Previously I was a Staff Machine Learning Engineer at <a href="https://www.upwork.com/uma">Upwork</a>, working on Uma, Upwork's mindful AI, under the Algorithms &amp; Research team. My focus is fine-tuning small language models for function calling and search-query understanding under tight latency budgets.
+        </p>
+      </div>
+      <img
+        src="/images/profile.jpg"
+        alt="Victor Maricato"
+        width="800"
+        height="800"
+        class="profile-photo"
+      />
+    </div>
+
     <p>
       Before that I was a research assistant at <a href="https://www.csail.mit.edu/">MIT CSAIL</a>
       working on protein language models, a genomics data scientist at
@@ -51,44 +49,140 @@ const news = [
     </p>
     <p>
       I build side projects: <a href="https://focusy.co">focusy.co</a>,
-      <a href="https://enhancv.me"> enhancv.me</a>, <a href="https://kannel.ai">kannel.ai</a>,
+      <a href="https://enhancv.me">enhancv.me</a>, <a href="https://kannel.ai">kannel.ai</a>,
       <a href="https://peakframe.ai">peakframe.ai</a>, and
-      <a href="https://adhd-screening.org">adhd-screening.org</a>. Around 1k users, no ads.
+      <a href="https://adhd-screening.org">adhd-screening.org</a>.
     </p>
     <p>
       For the medical thread of all this, the questions I keep coming back to in biomedical AI,
       diagnostics, and how health systems actually work, there is a separate <a href="/med">/med</a> page.
     </p>
-    <p class="flex items-center gap-4 !mt-6">
-      <img src="/images/toia/portrait.jpg" alt="Toia, my dog"
-           width="72" height="72"
-           class="w-16 h-16 rounded-full object-cover shrink-0" />
-      <span class="text-[0.97rem]">
-        Tax for reading this far: meet <strong>Maria "Toia" Aleatória</strong> (Random Mary), my dog,
-        chief debugging companion, and head of morale.
-      </span>
-    </p>
+
     <p>
-      Reach out at maricatovictor [at] gmail.com.
-      My CV is also available as a <a href="https://github.com/victormaricato/resume/blob/main/outputs/resume.pdf">PDF</a>
+      Reach out at maricatovictor [at] gmail.com. My CV is also available as a
+      <a href="https://github.com/victormaricato/resume/blob/main/outputs/resume.pdf">PDF</a>
       (LaTeX source <a href="https://github.com/victormaricato/resume">here</a>).
     </p>
   </section>
 
-  <hr />
+  <aside class="dog-story" aria-labelledby="toia-heading">
+    <img src="/images/toia/portrait.jpg" alt="Toia, Victor's rescue dog" width="800" height="1200" />
+    <div>
+      <p class="dog-kicker">rescue dog · head of morale</p>
+      <h2 id="toia-heading">meet Toia</h2>
+      <p>
+        Maria <strong>“Toia” Aleatória</strong> (Random Mary) is my rescue dog, chief debugging
+        companion, and the site's unofficial head of morale.
+      </p>
+    </div>
+  </aside>
 
-  <section>
-    <h2>News</h2>
-    <ul class="list-none pl-0 space-y-2">
-      {news.map((n) => (
-        <li class="flex gap-4">
-          <span class="text-muted text-sm w-24 shrink-0 pt-0.5">{n.date}</span>
-          <span>
-            {n.text}
-            {n.url && <> <a href={n.url}>link</a></>}
-          </span>
-        </li>
-      ))}
-    </ul>
+  <section aria-labelledby="selected-publications-heading">
+    <div class="section-heading">
+      <h2 id="selected-publications-heading">selected publications</h2>
+      <a href="/publications">view all</a>
+    </div>
+    <PublicationList publications={selectedPublications} />
   </section>
 </Base>
+
+<style>
+  .identity { margin-bottom: 1.35rem; }
+
+  .identity h1 strong { font-weight: 600; }
+
+  .identity p {
+    margin: 0.55rem 0 0;
+    color: var(--muted);
+    font-size: 1.02rem;
+  }
+
+  .identity-socials {
+    margin-top: 0.8rem;
+  }
+
+  .intro {
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+
+  .intro > p { margin: 1rem 0; }
+
+  .opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .opening p { margin: 0; }
+
+  .profile-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 0.3rem;
+    object-fit: cover;
+    box-shadow: 0 0.25rem 0.8rem rgb(24 24 24 / 14%);
+  }
+
+  .dog-story {
+    display: grid;
+    grid-template-columns: 8.25rem minmax(0, 1fr);
+    gap: 1.65rem;
+    margin-top: 3.25rem;
+    padding: 1.35rem 0;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .dog-story img {
+    width: 8.25rem;
+    height: 8.25rem;
+    border-radius: 0.4rem;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+
+  .dog-story h2 {
+    margin: 0.2rem 0 0.4rem;
+    font-size: 1.75rem;
+  }
+
+  .dog-story p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .dog-story .dog-kicker {
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 40rem) {
+    .opening {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    .profile-photo {
+      grid-row: 1;
+      width: min(100%, 13rem);
+    }
+
+    .dog-story {
+      grid-template-columns: 5.75rem minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 2.75rem;
+    }
+
+    .dog-story img {
+      width: 5.75rem;
+      height: 5.75rem;
+    }
+  }
+</style>

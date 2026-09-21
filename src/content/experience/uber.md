@@ -2,7 +2,7 @@
 role: "Senior Machine Learning Engineer"
 company: "Uber"
 url: "https://www.uber.com/"
-start: "Feb 2026"
+start: "Sep 2026"
 order: 1
 ---
 

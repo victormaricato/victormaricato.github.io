@@ -11,6 +11,13 @@ const publications = defineCollection({
     pdf: z.string().url().optional(),
     citations: z.number().optional(),
     selected: z.boolean().default(false),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    featuredOrder: z.number().optional(),
+    links: z.array(z.object({
+      label: z.string(),
+      url: z.string().url(),
+    })).default([]),
   }),
 });
 

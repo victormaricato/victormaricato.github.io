@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PublicationPreview from './PublicationPreview.astro';
+
+interface Props {
+  publications: CollectionEntry<'publications'>[];
+  showAbstract?: boolean;
+}
+
+const { publications, showAbstract = false } = Astro.props;
+---
+
+<div class="publication-list">
+  {publications.map((publication) => (
+    <PublicationPreview publication={publication} showAbstract={showAbstract} />
+  ))}
+</div>
+
+<style>
+  .publication-list {
+    display: grid;
+    gap: 2rem;
+  }
+</style>

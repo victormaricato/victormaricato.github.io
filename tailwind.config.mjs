@@ -4,17 +4,17 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Source Serif 4"', 'Georgia', 'Cambria', 'serif'],
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"IBM Plex Serif"', 'Georgia', 'Cambria', 'serif'],
+        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {
-        ink: '#1a1a1a',
+        ink: '#181818',
         paper: '#ffffff',
-        muted: '#6b6b6b',
-        accent: '#0645ad',
+        muted: '#66615d',
+        accent: '#c25400',
       },
       maxWidth: {
-        prose: '46rem',
+        prose: '61rem',
       },
     },
   },
