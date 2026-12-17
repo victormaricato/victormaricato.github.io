@@ -40,6 +40,7 @@ const projects = defineCollection({
     name: z.string(),
     url: z.string().url(),
     blurb: z.string(),
+    period: z.string().optional(),
     status: z.enum(['live', 'beta', 'archived']).default('live'),
     order: z.number().default(100),
   }),

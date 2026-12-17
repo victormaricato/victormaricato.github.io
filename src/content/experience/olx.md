@@ -1,11 +1,9 @@
 ---
-role: "Data Scientist"
+role: "Data Scientist Intern"
 company: "OLX Brasil"
 start: "Apr 2019"
 end: "Sep 2020"
-order: 7
+order: 8
 ---
 
-Churn prediction with sequence models (>90% sensitivity), computer-vision item-category
-suggestion, Bayesian ad-appeal scoring, and the in-house NLP library used by analysts to
-detect "hot leads" in chat.
+Achieved over 90% recall on two-week churn predictions for the retention team. Built an NLP library that the real estate team used to track the share of buyer chats showing strong purchase intent.

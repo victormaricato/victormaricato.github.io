@@ -3,8 +3,7 @@ role: "Machine Learning Engineer"
 company: "Upwork"
 start: "Sep 2022"
 end: "Jan 2024"
-order: 4
+order: 5
 ---
 
-LLM fine-tuning, RAG, function calling, knowledge graphs and graph neural networks
-for information retrieval.
+Led deployment of a retrieval model that lifted conversion by 17% on a key landing page. Worked on knowledge graphs and graph neural networks for search.

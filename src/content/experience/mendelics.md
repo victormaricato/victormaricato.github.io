@@ -4,10 +4,9 @@ company: "Mendelics"
 url: "https://www.mendelics.com/"
 start: "Sep 2020"
 end: "Sep 2022"
-order: 6
+order: 7
 ---
 
-Built a state-of-the-art variant prediction model now used by Brazil's national newborn
-screening program ("Teste da Bochechinha"). Deployed an end-to-end SARS-CoV-2 prediction
-pipeline that closed a contract with Instituto Butantan. Led MLOps and data-engineering
-standardization across teams.
+Built a variant predictor used in *Teste da Bochechinha*, a newborn screening test. In internal tests, it achieved over 10% higher sensitivity and nearly twice the specificity of PrimateAI.
+
+Deployed a SARS-CoV-2 variant tracking pipeline that helped secure a contract with Instituto Butantan.

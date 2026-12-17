@@ -1,7 +1,7 @@
 ---
 name: "enhancv.me"
 url: "https://enhancv.me"
-blurb: "AI-assisted CV polishing tailored to specific roles."
+blurb: "A tool for tailoring a résumé to a specific job description."
 status: "live"
 order: 2
 ---

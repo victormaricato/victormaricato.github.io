@@ -2,11 +2,9 @@
 role: "Staff Machine Learning Engineer"
 company: "Upwork"
 url: "https://www.upwork.com/uma"
-start: "Apr 2025"
-end: "Jan 2026"
-order: 2
+start: "Sep 2024"
+end: "Dec 2025"
+order: 3
 ---
 
-Fine-tuning small language models for marketplace search-query understanding under
-250ms latency budgets. Lead author on EMNLP 2025 industry-track paper on
-function-calling SLMs.
+Fine-tuned small language models to interpret marketplace search queries in under 250 ms. Co-authored [DispatchQA](https://aclanthology.org/2025.emnlp-industry.154/), a benchmark for function calling in e-commerce, published at EMNLP 2025.

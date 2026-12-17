@@ -2,9 +2,8 @@
 role: "Senior Machine Learning Engineer"
 company: "Upwork"
 start: "Jan 2024"
-end: "Apr 2025"
-order: 3
+end: "Sep 2024"
+order: 4
 ---
 
-RAG and function-calling for Uma, Upwork's Mindful AI. Owned retrieval context
-selection. Stack: SageMaker, Snowflake, HuggingFace, LlamaIndex, LangChain, OpenAI.
+Led development of retrieval-augmented generation for chat and proposal writing in [Uma](https://www.upwork.com/uma). Built data pipelines, enabled function calling and evaluated responses with LLM judges.

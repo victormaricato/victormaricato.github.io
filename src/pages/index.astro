@@ -22,7 +22,14 @@ const selectedPublications = (await getCollection('publications'))
     <div class="opening">
       <div>
         <p>
-          I'm a Senior Machine Learning Engineer at Uber. Previously I was a Staff Machine Learning Engineer at <a href="https://www.upwork.com/uma">Upwork</a>, working on Uma, Upwork's mindful AI, under the Algorithms &amp; Research team. My focus is fine-tuning small language models for function calling and search-query understanding under tight latency budgets.
+          At Uber, I work on how small language models and decision models learn from
+          feedback. I built a company-wide framework for reward modeling and preference
+          alignment that cut post-training costs by a factor of 90 in three months.
+        </p>
+        <p>
+          One problem I’ve worked on at Uber Eats is what happens when someone wants
+          to reorder a meal and the menu has changed. Matching past orders to the right
+          items in the current catalog recovered 4% of <em>Order Again</em> sales.
         </p>
       </div>
       <img
@@ -35,33 +42,23 @@ const selectedPublications = (await getCollection('publications'))
     </div>
 
     <p>
-      Before that I was a research assistant at <a href="https://www.csail.mit.edu/">MIT CSAIL</a>
-      working on protein language models, a genomics data scientist at
-      <a href="https://www.mendelics.com/">Mendelics</a> (where a variant prediction model I built ended up
-      in Brazil's national newborn screening program), and a data scientist at OLX and Shell.
+      Before Uber, I led machine learning at Sciene, where I grew the team from one to
+      five engineers. At Upwork, I joined as an ML Engineer and was promoted twice, to
+      Senior in January 2024 and Staff in September 2024. I worked on marketplace search
+      and built retrieval and function calling for <a href="https://www.upwork.com/uma">Uma</a>.
     </p>
     <p>
-      I formally studied <strong>Medicine</strong> before moving fully into machine learning, and I've
-      kept medical sciences as a serious intellectual interest. That background still shapes how I
-      think about biomedical AI, diagnostics, and useful health systems. I'm currently pursuing an
-      MSc in Health Informatics at <a href="https://ki.se/">Karolinska Institutet</a> to keep those
-      two tracks talking to each other.
+      My interest in <a href="/med">medicine</a> led me to work on genetic testing at
+      <a href="https://www.mendelics.com/">Mendelics</a> and protein language models at
+      <a href="https://www.csail.mit.edu/">MIT CSAIL</a>. I completed my master’s in
+      Health Informatics at <a href="https://ki.se/">Karolinska Institutet</a> in 2025.
+      I’m now pursuing the <a href="https://www.ischool.berkeley.edu/programs/mids-online">Master of Information and Data Science</a>
+      at UC Berkeley.
     </p>
     <p>
-      I build side projects: <a href="https://focusy.co">focusy.co</a>,
-      <a href="https://enhancv.me">enhancv.me</a>, <a href="https://kannel.ai">kannel.ai</a>,
-      <a href="https://peakframe.ai">peakframe.ai</a>, and
-      <a href="https://adhd-screening.org">adhd-screening.org</a>.
-    </p>
-    <p>
-      For the medical thread of all this, the questions I keep coming back to in biomedical AI,
-      diagnostics, and how health systems actually work, there is a separate <a href="/med">/med</a> page.
-    </p>
-
-    <p>
-      Reach out at maricatovictor [at] gmail.com. My CV is also available as a
-      <a href="https://github.com/victormaricato/resume/blob/main/outputs/resume.pdf">PDF</a>
-      (LaTeX source <a href="https://github.com/victormaricato/resume">here</a>).
+      You can read my <a href="/cv">CV</a>, download the
+      <a href="https://github.com/victormaricato/resume/blob/main/outputs/resume.pdf?raw=true">one-page PDF</a>
+      or browse my <a href="/projects">side projects</a>. Reach me at maricatovictor [at] gmail.com.
     </p>
   </section>
 
@@ -116,6 +113,7 @@ const selectedPublications = (await getCollection('publications'))
   }
 
   .opening p { margin: 0; }
+  .opening p + p { margin-top: 1rem; }
 
   .profile-photo {
     display: block;

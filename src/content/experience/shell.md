@@ -2,10 +2,8 @@
 role: "Biotechnology Data Scientist"
 company: "Shell"
 start: "Jul 2018"
-end: "Mar 2019"
-order: 8
+end: "Apr 2019"
+order: 9
 ---
 
-Bioproducts yield and morphology prediction and optimization. Increased bioproduct yield
-by 30% via Box-Behnken design, genetic algorithms, and deep-learning optimization on
-small-data regimes.
+Combined experimental design and neural networks to increase bioproduct yield by 27.4% with limited lab data. Co-developed a [spectroscopy method](https://doi.org/10.1039/D0AY01585G) to measure biopolymer concentration directly in fermentation broth.

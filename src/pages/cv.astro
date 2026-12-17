@@ -1,56 +1,156 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-const exp = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+
+const experience = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const employers = [...new Set(experience.map(entry => entry.data.company))].map(company => {
+  const roles = experience.filter(entry => entry.data.company === company);
+  const { url, end } = roles[0].data;
+  const start = roles[roles.length - 1].data.start;
+  return { company, url, roles, start, end };
+});
+
+const education = [
+  { school: 'UC Berkeley', degree: 'Master of Information and Data Science', location: 'Berkeley, USA', years: '2026 – present', url: 'https://www.ischool.berkeley.edu/programs/mids-online' },
+  { school: 'Karolinska Institutet', degree: 'Master’s in Health Informatics', location: 'Stockholm, Sweden', years: '2024 – 2025', url: 'https://ki.se/' },
+  { school: 'UNIRIO', degree: 'BSc in Information Systems', location: 'Rio de Janeiro, Brazil', years: '2019 – 2023' },
+  { school: 'Heriot-Watt University', degree: 'Visiting student in Computer Science (AI)', location: 'Edinburgh, UK', years: '2020 – 2021' },
+  { school: 'IFRJ', degree: 'Technical degree in Biotechnology', location: 'Rio de Janeiro, Brazil', years: '2014 – 2018' },
+];
 ---
-<Base title="CV | Victor Maricato">
-  <h1>CV</h1>
-  <p class="text-sm text-muted">
-    Also as <a href="https://github.com/victormaricato/resume/blob/main/outputs/resume.pdf">PDF (LaTeX)</a>
-    · source on <a href="https://github.com/victormaricato/resume">GitHub</a>.
-  </p>
+<Base title="CV | Victor Maricato" description="Victor Maricato’s work in machine learning, search and genomics, including roles at Uber, Sciene and Upwork.">
+  <header class="cv-header">
+    <h1>CV</h1>
+    <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+      <a href="https://github.com/victormaricato/resume/blob/main/outputs/resume.pdf?raw=true">Download PDF</a>
+      <a href="https://github.com/victormaricato/resume/blob/main/resume.tex">LaTeX source</a>
+    </div>
+  </header>
 
-  <h2>Experience</h2>
-  <ul class="list-none pl-0 space-y-5">
-    {exp.map(async (e) => {
-      const { Content } = await e.render();
-      return (
+  <section aria-labelledby="work">
+    <h2 id="work">Experience</h2>
+    {employers.map(({ company, url, start, end, roles }) => (
+      <article class="employer">
+        <div class="summary">
+          <h3>{url ? <a href={url}>{company}</a> : company}</h3>
+          <span class="dates">{start} – {end ?? 'present'}</span>
+        </div>
+        {company === 'Upwork' && (
+          <p class="progression">
+            <strong>Promoted twice</strong> from ML Engineer to Senior in January 2024 and Staff in September 2024.
+            My work on small language models delivered over $60M in revenue impact.
+          </p>
+        )}
+        <ul class:list={['roles', { sequence: roles.length > 1 }]}>
+          {roles.map(async (entry) => {
+            const { Content } = await entry.render();
+            return (
+              <li>
+                <div class="summary">
+                  <strong>{entry.data.role}</strong>
+                  {roles.length > 1 && <span class="dates">{entry.data.start} – {entry.data.end ?? 'present'}</span>}
+                </div>
+                <div class="description"><Content /></div>
+              </li>
+            );
+          })}
+        </ul>
+      </article>
+    ))}
+  </section>
+
+  <section aria-labelledby="education">
+    <h2 id="education">Education</h2>
+    <ul class="schools">
+      {education.map(({ school, degree, location, years, url }) => (
         <li>
-          <div class="flex flex-wrap items-baseline gap-x-3">
-            <strong>{e.data.role}</strong>
-            <span class="text-muted">·</span>
-            {e.data.url
-              ? <a href={e.data.url}>{e.data.company}</a>
-              : <span>{e.data.company}</span>}
-            <span class="text-sm text-muted ml-auto">{e.data.start} – {e.data.end ?? 'present'}</span>
+          <div class="summary">
+            <strong>{url ? <a href={url}>{school}</a> : school}</strong>
+            <span class="dates">{years}</span>
           </div>
-          <div class="mt-1 text-[0.97rem]"><Content /></div>
+          <div class="summary">
+            <span>{degree}</span>
+            <span class="location">{location}</span>
+          </div>
         </li>
-      );
-    })}
-  </ul>
+      ))}
+    </ul>
+  </section>
 
-  <h2>Education</h2>
-  <ul class="list-none pl-0 space-y-3">
-    <li>
-      <strong>MSc, Health Informatics</strong> · <a href="https://ki.se/">Karolinska Institutet</a>
-      <span class="block text-sm text-muted">2026 – present</span>
-    </li>
-    <li>
-      <strong>BSc, Computer Science (Artificial Intelligence)</strong> · Heriot-Watt University
-    </li>
-    <li>
-      <strong>BSc, Information Systems</strong> · UNIRIO (Universidade Federal do Estado do Rio de Janeiro)
-      <span class="block text-sm text-muted">2019 – 2024</span>
-    </li>
-    <li>
-      <strong>Medicine</strong>, formally studied before moving fully into machine learning and kept as a serious intellectual interest in biomedical AI and diagnostics.
-    </li>
-  </ul>
+  <section aria-labelledby="research">
+    <div class="section-heading">
+      <h2 id="research">Selected publications</h2>
+      <a href="/publications">View all</a>
+    </div>
+    <ul class="papers">
+      <li><a href="https://arxiv.org/pdf/2608.00144">Leak It</a> · Training-data extraction from black-box language models (2026)</li>
+      <li><a href="https://www.biorxiv.org/content/10.64898/2026.06.05.729843v1">GLOF</a> · A benchmark for gain- and loss-of-function missense variants (2026)</li>
+      <li><a href="https://aclanthology.org/2025.emnlp-industry.154/">DispatchQA</a> · Function calling in e-commerce, EMNLP Industry Track (2025)</li>
+    </ul>
+  </section>
 
-  <h2>Selected skills</h2>
-  <p class="text-[0.97rem]">
-    LLM fine-tuning · function calling · RAG · graph neural networks · protein language models ·
-    Python · PyTorch · AWS SageMaker · Snowflake · LangChain / LlamaIndex · Weights &amp; Biases.
-  </p>
+  <section aria-labelledby="skills">
+    <h2 id="skills">Skills and languages</h2>
+    <dl>
+      <dt>Engineering</dt>
+      <dd>Python, SQL, PyTorch, Spark, AWS SageMaker, Azure Databricks, Neo4j</dd>
+      <dt>Applied ML</dt>
+      <dd>Information retrieval, RAG, LLM fine-tuning, function calling, model evaluation</dd>
+      <dt>Languages</dt>
+      <dd>Portuguese (native) · English (fluent, TOEFL 102) · German (intermediate)</dd>
+    </dl>
+  </section>
 </Base>
+
+<style>
+  .cv-header, .summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .15rem 1rem;
+  }
+
+  .cv-header { row-gap: .75rem; }
+  .employer + .employer, .schools li + li {
+    border-top: 1px solid var(--line);
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+  }
+  h3 { margin: 0 0 .3rem; font-size: 1.25rem; }
+  .dates, .location { color: var(--muted); font-size: .9rem; }
+  .dates { white-space: nowrap; }
+  .progression, .description { max-width: 78ch; margin-top: .3rem; }
+  .description :global(p + p) { margin-top: .45rem; }
+  .roles, .schools, .papers { list-style: none; padding: 0; }
+  .roles li { margin: 0; }
+  .sequence {
+    margin-top: 1rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--line);
+  }
+  .sequence li { position: relative; }
+  .sequence li + li { margin-top: 1rem; }
+  .sequence li::before {
+    content: '';
+    position: absolute;
+    top: .5rem;
+    left: calc(-1.25rem - .25rem - .5px);
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .schools li + li { margin-top: .85rem; padding-top: .85rem; }
+  .papers li + li { margin-top: .55rem; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1.75rem; }
+  dt { font-weight: 600; }
+  @media (max-width: 40rem) {
+    .summary, .cv-header { flex-direction: column; }
+    h3 { margin: 0; }
+    .employer > .summary, .schools .summary + .summary { margin-top: .25rem; }
+    .employer > .summary { margin-bottom: .45rem; }
+    dl { grid-template-columns: 1fr; gap: .2rem; }
+    dd + dt { margin-top: .6rem; }
+  }
+</style>
