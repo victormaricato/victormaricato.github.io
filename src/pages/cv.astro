@@ -12,7 +12,7 @@ const employers = [...new Set(experience.map(entry => entry.data.company))].map(
 
 const education = [
   { school: 'UC Berkeley', degree: 'Master of Information and Data Science', location: 'Berkeley, USA', years: '2026 – present', url: 'https://www.ischool.berkeley.edu/programs/mids-online' },
-  { school: 'Universidade Veiga de Almeida', degree: 'Undergraduate studies in Medicine', location: 'Rio de Janeiro, Brazil', years: 'Began in 2025', url: '/med' },
+  { school: 'Universidade Veiga de Almeida', degree: 'Undergraduate studies in Medicine', location: 'Rio de Janeiro, Brazil', url: '/med' },
   { school: 'Karolinska Institutet', degree: 'Master’s in Health Informatics', location: 'Stockholm, Sweden', years: '2024 – 2025', url: 'https://ki.se/' },
   { school: 'UNIRIO', degree: 'BSc in Information Systems', location: 'Rio de Janeiro, Brazil', years: '2019 – 2023' },
   { school: 'Heriot-Watt University', degree: 'Visiting student in Computer Science (AI)', location: 'Edinburgh, UK', years: '2020 – 2021' },
@@ -67,7 +67,7 @@ const education = [
         <li>
           <div class="summary">
             <strong>{url ? <a href={url}>{school}</a> : school}</strong>
-            <span class="dates">{years}</span>
+            {years && <span class="dates">{years}</span>}
           </div>
           <div class="summary">
             <span>{degree}</span>
