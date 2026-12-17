@@ -7,7 +7,7 @@ interface Props {
   title?: string;
   description?: string;
 }
-const { title = 'Victor Maricato', description = 'Senior Machine Learning Engineer at Uber and MIDS student at UC Berkeley. Research in language models, search, and genomics.' } = Astro.props;
+const { title = 'Victor Maricato', description = 'Victor Maricato, Senior Machine Learning Engineer at Uber. Medical studies at Universidade Veiga de Almeida in Rio de Janeiro and research in genomics and public health.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
 const personJsonLd = {

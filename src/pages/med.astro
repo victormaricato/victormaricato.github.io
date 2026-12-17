@@ -1,65 +1,86 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
----
-<Base title="/med | Victor Maricato" description="Biomedical AI, diagnostics, and health informatics.">
-  <h1>/med</h1>
-  <p class="text-muted text-base !mt-1">Medicine and machine learning.</p>
+import PublicationList from '../components/PublicationList.astro';
 
-  <section class="space-y-4 text-[1.05rem] mt-6">
-    <p>
-      I studied medicine before moving into machine learning. At Mendelics, I worked
-      with physicians and geneticists on a question that still interests me. How can
-      we tell which genetic variants are likely to cause disease?
+const paperSlugs = ['glof-biorxiv', 'suicide-mortality-indigenous-brazil', 'missense-gof-lof', 'gnn-virtual-screening'];
+const papers = (await getCollection('publications'))
+  .filter(({ slug }) => paperSlugs.includes(slug))
+  .sort((a, b) => paperSlugs.indexOf(a.slug) - paperSlugs.indexOf(b.slug));
+---
+
+<Base title="Medicine | Victor Maricato" description="My medical studies at Universidade Veiga de Almeida in Rio de Janeiro and my work in newborn screening, genetics and public health in Brazil.">
+  <header class="story">
+    <p class="eyebrow">Rio de Janeiro, Brazil</p>
+    <h1>Medicine</h1>
+    <p class="lead">
+      I began studying medicine at <strong>Universidade Veiga de Almeida</strong>
+      in 2025, the same year I finished my master’s in Health Informatics at
+      <a href="https://ki.se/">Karolinska Institutet</a>.
     </p>
     <p>
-      I completed my master’s in Health Informatics in 2025 at
-      <a href="https://ki.se/">Karolinska Institutet</a> in Stockholm, Sweden.
-      I’m now studying Information and Data Science at UC Berkeley.
+      At Veiga’s Botafogo campus, I studied environmental health and the role of
+      technology in medicine. I’m interested in both ends of that scale, from
+      interpreting one newborn’s genetic test to understanding why health
+      outcomes vary so much across Brazil.
+    </p>
+  </header>
+
+  <section class="story" aria-labelledby="genetics">
+    <h2 id="genetics">From newborn screening to protein function</h2>
+    <p>
+      Before medical school, I worked with physicians and geneticists at
+      <a href="https://www.mendelics.com/">Mendelics</a>. I built a model that
+      helps flag potentially harmful genetic variants in <em>Teste da Bochechinha</em>,
+      a newborn screening test. If a change
+      in a baby’s DNA alters a single amino acid, what does that do to the protein?
+    </p>
+    <p>
+      As a volunteer research assistant at <a href="https://www.csail.mit.edu/">MIT CSAIL</a>,
+      I studied protein language models for variant prediction and drug design.
+      My coauthors and I later put together
+      <a href="https://www.biorxiv.org/content/10.64898/2026.06.05.729843v1">GLOF</a>,
+      a collection of 112,399 variants across 2,809 genes. Clinical geneticists
+      classified each variant as causing a gain of function, a loss of function,
+      or neither. We can use those labels to test how well models predict
+      the effect of a variant.
     </p>
   </section>
 
-  <h2>Questions I keep coming back to</h2>
-  <ul class="space-y-2 text-[0.98rem]">
-    <li>What evidence helps clinicians act on a model’s prediction?</li>
-    <li>How can protein language models help explain the effect of a rare variant?</li>
-    <li>How do screening tools fit into public health systems and everyday care?</li>
-    <li>What can digital tools like <a href="https://adhd-screening.org">adhd-screening.org</a> contribute to mental health screening?</li>
-  </ul>
+  <section class="story" aria-labelledby="population">
+    <h2 id="population">Public health in Brazil</h2>
+    <p>
+      Alongside genetics, I’m interested in what national averages hide.
+      For my <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6877485">study of suicide mortality among Indigenous peoples in Brazil</a>,
+      I used national mortality records from 2010 to 2024 and data from the
+      2022 census to examine how rates varied by age, sex and region.
+    </p>
+    <p>
+      I also worked on tracking SARS-CoV-2 variants at Mendelics and built
+      <a href="https://adhd-screening.org">adhd-screening.org</a> around the
+      WHO adult ADHD screening questionnaire.
+    </p>
+  </section>
 
-  <h2>Selected work</h2>
-  <ul class="space-y-2 text-[0.98rem]">
-    <li>
-      <a href="https://www.biorxiv.org/content/10.64898/2026.06.05.729843v1">GLOF</a>,
-      an expert-curated benchmark of gain- and loss-of-function missense variants, 2026.
-    </li>
-    <li>
-      <em>Suicide Mortality among Indigenous Peoples in Brazil, 2010-24: A Nationwide Registry-Based Study</em>, SSRN preprint and poster at CBP 2026.
-    </li>
-    <li>
-      <em>Prediction of Gain or Loss of Function in Missense Variants</em>, SBSI 2025.
-    </li>
-    <li>
-      <em>Graph neural networks as a potential tool in improving virtual screening programs</em>,
-      Frontiers in Chemistry, 2022.
-    </li>
-    <li>
-      At Mendelics, I built a variant predictor used in <em>Teste da Bochechinha</em>,
-      a newborn screening test. I also deployed a SARS-CoV-2 variant tracking pipeline
-      that helped secure a contract with Instituto Butantan.
-    </li>
-    <li>
-      As a volunteer undergraduate research assistant at MIT CSAIL, I studied
-      protein language models for variant prediction and drug design.
-    </li>
-  </ul>
+  <section aria-labelledby="papers">
+    <div class="section-heading">
+      <h2 id="papers">Related publications</h2>
+      <a href="/publications">View all</a>
+    </div>
+    <PublicationList publications={papers} />
+  </section>
 
-  <h2>Reading list / influences</h2>
-  <p class="text-muted text-[0.97rem]">
-    Notes on books, papers, and people that shape how I think about this space, coming soon.
-  </p>
-
-  <p class="!mt-10">
-    If any of this overlaps with what you're working on, write to
-    maricatovictor [at] gmail.com.
+  <p class="contact">
+    If you’re working on one of these questions, I’d love to hear from you
+    at maricatovictor [at] gmail.com.
   </p>
 </Base>
+
+<style>
+  .story { max-width: 71ch; font-size: 1.05rem; line-height: 1.6; }
+  .eyebrow { margin-bottom: .45rem; }
+  .lead { margin-top: 1.4rem; font-size: clamp(1.15rem, 2.4vw, 1.35rem); line-height: 1.5; }
+  .story p + p { margin-top: 1rem; }
+  .story h2 { font-size: clamp(1.55rem, 4.2vw, 1.85rem); text-wrap: balance; }
+  .contact { margin-top: 3rem; max-width: 70ch; }
+</style>

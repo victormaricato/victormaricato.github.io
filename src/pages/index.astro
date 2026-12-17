@@ -12,7 +12,7 @@ const selectedPublications = (await getCollection('publications'))
 <Base>
   <header class="identity">
     <h1><strong>Victor</strong> Maricato</h1>
-    <p>Senior Machine Learning Engineer at Uber.</p>
+    <p>Senior Machine Learning Engineer at Uber <span aria-hidden="true">·</span> <a href="/med">Medicine &amp; genomics</a></p>
     <div class="identity-socials">
       <SocialLinks />
     </div>
@@ -22,14 +22,17 @@ const selectedPublications = (await getCollection('publications'))
     <div class="opening">
       <div>
         <p>
-          At Uber, I work on how small language models and decision models learn from
-          feedback. I built a company-wide framework for reward modeling and preference
-          alignment that cut post-training costs by a factor of 90 in three months.
+          I started medical school at <a href="/med">Universidade Veiga de Almeida</a>
+          in Rio de Janeiro in 2025. At the time, I was a Staff Machine Learning
+          Engineer at Upwork.
         </p>
         <p>
-          One problem I’ve worked on at Uber Eats is what happens when someone wants
-          to reorder a meal and the menu has changed. Matching past orders to the right
-          items in the current catalog recovered 4% of <em>Order Again</em> sales.
+          A few years earlier, I’d built a model at
+          <a href="https://www.mendelics.com/">Mendelics</a> that became part of
+          <em>Teste da Bochechinha</em>, a genetic screening test for newborns in Brazil.
+          I’m still curious about what happens on the other side of that test.
+          When a lab flags a rare change in a baby’s DNA, what can a doctor
+          tell the family with confidence?
         </p>
       </div>
       <img
@@ -42,24 +45,22 @@ const selectedPublications = (await getCollection('publications'))
     </div>
 
     <p>
-      Before Uber, I led machine learning at Sciene, where I grew the team from one to
-      five engineers. At Upwork, I joined as an ML Engineer and was promoted twice, to
-      Senior in January 2024 and Staff in September 2024. I worked on marketplace search
-      and built retrieval and function calling for <a href="https://www.upwork.com/uma">Uma</a>.
+      At Uber, I work on how small language models learn from feedback.
+      On Uber Eats, I helped make it possible to reorder your favorite dish
+      even after the restaurant renames it on the menu.
     </p>
     <p>
-      My interest in <a href="/med">medicine</a> led me to work on genetic testing at
-      <a href="https://www.mendelics.com/">Mendelics</a> and protein language models at
-      <a href="https://www.csail.mit.edu/">MIT CSAIL</a>. I completed my master’s in
-      Health Informatics at <a href="https://ki.se/">Karolinska Institutet</a> in 2025.
-      I’m now pursuing the <a href="https://www.ischool.berkeley.edu/programs/mids-online">Master of Information and Data Science</a>
+      I have a master’s in Health Informatics from
+      <a href="https://ki.se/">Karolinska Institutet</a> and I’m studying
+      <a href="https://www.ischool.berkeley.edu/programs/mids-online">Information and Data Science</a>
       at UC Berkeley.
     </p>
-    <p>
-      You can read my <a href="/cv">CV</a>, download the
-      <a href="https://github.com/victormaricato/resume/blob/main/outputs/resume.pdf?raw=true">one-page PDF</a>
-      or browse my <a href="/projects">side projects</a>. Reach me at maricatovictor [at] gmail.com.
-    </p>
+    <nav class="bio-links" aria-label="More about me">
+      <a href="/cv">Full CV</a>
+      <a href="https://github.com/victormaricato/resume/blob/main/outputs/resume.pdf?raw=true">One-page résumé (PDF)</a>
+      <a href="/projects">Side projects</a>
+      <a href="/list-100">Life list</a>
+    </nav>
   </section>
 
   <aside class="dog-story" aria-labelledby="toia-heading">
@@ -94,6 +95,9 @@ const selectedPublications = (await getCollection('publications'))
     font-size: 1.02rem;
   }
 
+  .identity p span { margin-inline: 0.25rem; }
+  .identity p a { display: inline-block; }
+
   .identity-socials {
     margin-top: 0.8rem;
   }
@@ -114,6 +118,14 @@ const selectedPublications = (await getCollection('publications'))
 
   .opening p { margin: 0; }
   .opening p + p { margin-top: 1rem; }
+
+  .bio-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+  }
 
   .profile-photo {
     display: block;
@@ -162,6 +174,9 @@ const selectedPublications = (await getCollection('publications'))
   }
 
   @media (max-width: 40rem) {
+    .identity p span { display: none; }
+    .identity p a { display: block; width: fit-content; }
+
     .opening {
       grid-template-columns: minmax(0, 1fr);
       gap: 1.25rem;
